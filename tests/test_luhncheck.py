@@ -203,3 +203,15 @@ valid_credit_card_numbers = [
 @pytest.mark.parametrize("number", valid_credit_card_numbers)
 def test_more_credit_card_numbers(number):
     assert is_luhn(number) is True
+
+
+@pytest.mark.parametrize("actual", ["\u00b2", "\u00b9", "\u2463", "42\u00b2"])
+def test_characters_isdigit_accepts_but_int_cannot_read(actual):
+    """Those characters are not a number: False, not a ValueError (#5)."""
+    assert is_luhn(actual) is False
+
+
+def test_arabic_indic_digits_still_validate():
+    """int() reads these, so the checksum path stays open for them."""
+    arabic_indic = "\u0661\u0661\u0660\u0661\u0667\u0669\u0668\u0662\u0667\u0668"
+    assert is_luhn(arabic_indic) is True

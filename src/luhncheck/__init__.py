@@ -30,7 +30,7 @@ def is_luhn(
     number = number.replace("-", "").replace(" ", "")
 
     # Check if digits
-    if not number.isdigit():
+    if not number.isdecimal():
         return False
 
     # Check length
