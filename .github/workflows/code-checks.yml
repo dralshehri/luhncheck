@@ -84,6 +84,7 @@ jobs:
           path: '.coverage.*'
           include-hidden-files: true
           compression-level: 0
+          retention-days: 1
           if-no-files-found: error
 
   coverage:
@@ -118,24 +119,3 @@ jobs:
 
       - name: Print coverage report
         run: uv run --group dev --locked coverage report --format=markdown | grep '^|' >> $GITHUB_STEP_SUMMARY
-
-      - name: Clean up coverage data
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            try {
-              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-                owner,
-                repo,
-                run_id: context.runId,
-              });
-              const artifactIds = artifacts.data.artifacts
-                .filter(artifact => artifact.name.startsWith('coverage-data-'))
-                .map(artifact => artifact.id);
-              for (const artifact_id of artifactIds) {
-                await github.rest.actions.deleteArtifact({ owner, repo, artifact_id });
-              }
-            } catch (error) {
-              core.setFailed(error.message);
-            }
