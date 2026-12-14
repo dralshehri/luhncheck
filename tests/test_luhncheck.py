@@ -213,4 +213,5 @@ def test_characters_isdigit_accepts_but_int_cannot_read(actual):
 
 def test_arabic_indic_digits_still_validate():
     """int() reads these, so the checksum path stays open for them."""
-    assert is_luhn("\u0661\u0661\u0660\u0661\u0667\u0669\u0668\u0662\u0667\u0668") is True
+    arabic_indic = "\u0661\u0661\u0660\u0661\u0667\u0669\u0668\u0662\u0667\u0668"
+    assert is_luhn(arabic_indic) is True
