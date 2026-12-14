@@ -1,6 +1,6 @@
 [project]
 name = "luhncheck"
-version = "2.3.0"
+version = "2.4.0"
 description = "Simple validator for identification numbers based on Luhn algorithm"
 dynamic = ["readme"]
 authors = [{ name = "Mohammed Alshehri" }]
