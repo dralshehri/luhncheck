@@ -35,6 +35,7 @@ The algorithm is in the public domain and is in wide use today. It was designed 
 - Simple API to validate numbers based on the Luhn algorithm
 - Extended validation to cover number length and prefix(es)
 - Can validate numbers containing hyphens or spaces
+- Accepts decimal digits of any script, such as Arabic-Indic (`١٢٣`)
 - Full type annotations and 100% test coverage
 - Zero runtime dependencies
 

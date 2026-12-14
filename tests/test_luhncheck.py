@@ -211,7 +211,29 @@ def test_characters_isdigit_accepts_but_int_cannot_read(actual):
     assert is_luhn(actual) is False
 
 
-def test_arabic_indic_digits_still_validate():
-    """int() reads these, so the checksum path stays open for them."""
-    arabic_indic = "\u0661\u0661\u0660\u0661\u0667\u0669\u0668\u0662\u0667\u0668"
-    assert is_luhn(arabic_indic) is True
+# "1101798278" in Arabic-Indic digits, and "1" and "2" as Arabic-Indic prefixes
+ARABIC_INDIC = "\u0661\u0661\u0660\u0661\u0667\u0669\u0668\u0662\u0667\u0668"
+ARABIC_INDIC_1 = "\u0661"
+ARABIC_INDIC_2 = "\u0662"
+
+
+@pytest.mark.parametrize(
+    ("number", "length", "prefix", "expected"),
+    [
+        (ARABIC_INDIC, None, None, True),
+        (ARABIC_INDIC, 10, None, True),
+        (ARABIC_INDIC, 9, None, False),
+        (ARABIC_INDIC, None, "1", True),
+        (ARABIC_INDIC, None, "11", True),
+        (ARABIC_INDIC, None, ["2", "1"], True),
+        (ARABIC_INDIC, None, "2", False),
+        (ARABIC_INDIC, None, ARABIC_INDIC_1, True),
+        ("1101798278", None, ARABIC_INDIC_1, True),
+        ("1101798278", None, [ARABIC_INDIC_2, ARABIC_INDIC_1], True),
+        ("1101798278", None, ARABIC_INDIC_2, False),
+        ("11" + ARABIC_INDIC[2:], None, "110", True),
+        (ARABIC_INDIC, None, ARABIC_INDIC_1 + "x", False),
+    ],
+)
+def test_non_ascii_digits_count_as_ascii(number, length, prefix, expected):
+    assert is_luhn(number, length, prefix) is expected
