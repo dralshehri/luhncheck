@@ -4,10 +4,10 @@ A Python package to validate identification numbers using the Luhn algorithm wit
 
 <!-- start badges -->
 
-[![Release Status](https://img.shields.io/badge/release-pass-success)][release] [![Coverage Status](https://img.shields.io/badge/coverage-100%25-success)][coverage] [![PyPI Downloads](https://static.pepy.tech/badge/luhncheck)][downloads] [![PyPI Version](https://img.shields.io/pypi/v/luhncheck)][pypi-version] [![Package License](https://img.shields.io/github/license/dralshehri/luhncheck)][license]
+[![Release Status](https://img.shields.io/github/actions/workflow/status/dralshehri/luhncheck/pypi-release.yml?label=release)][release] [![Checks Status](https://img.shields.io/github/actions/workflow/status/dralshehri/luhncheck/code-checks.yml?branch=main&label=checks)][checks] [![PyPI Downloads](https://static.pepy.tech/badge/luhncheck)][downloads] [![PyPI Version](https://img.shields.io/pypi/v/luhncheck)][pypi-version] [![Package License](https://img.shields.io/github/license/dralshehri/luhncheck)][license]
 
 [release]: https://github.com/dralshehri/luhncheck/releases/latest
-[coverage]: https://github.com/dralshehri/luhncheck/releases/latest
+[checks]: https://github.com/dralshehri/luhncheck/actions/workflows/code-checks.yml
 [downloads]: https://pepy.tech/project/luhncheck
 [pypi-version]: https://pypi.python.org/pypi/luhncheck
 [license]: https://github.com/dralshehri/luhncheck/blob/main/LICENSE
