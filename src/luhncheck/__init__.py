@@ -30,7 +30,7 @@ def is_luhn(
     number = number.replace("-", "").replace(" ", "")
 
     # Check if digits
-    if not number.isdigit():
+    if not number.isdecimal():
         return False
 
     # Check length
@@ -44,11 +44,6 @@ def is_luhn(
             return False
 
     # Validate checksum
-    try:
-        digits = [*map(int, number)]
-    except ValueError:
-        # isdigit() accepts superscripts and circled digits (``²``, ``④``)
-        # that int() cannot read; they are not a number to validate.
-        return False
+    digits = [*map(int, number)]
     digits[-2::-2] = [sum(divmod(2 * d, 10)) for d in digits[-2::-2]]
     return sum(digits) % 10 == 0
